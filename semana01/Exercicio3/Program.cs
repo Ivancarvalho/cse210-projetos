@@ -4,28 +4,39 @@ class Program
 {
     static void Main(string[] args)
     {
-        Random geradorAleatorio = new Random();
-        int numeroMagico = geradorAleatorio.Next(1, 101);
+        string jogarNovamente = "sim";
 
-        int palpite = 0;
-
-        while (palpite != numeroMagico)
+        while (jogarNovamente.Trim().ToLower() == "sim")
         {
-            Console.Write("Qual é o seu palpite? ");
-            palpite = int.Parse(Console.ReadLine());
+            Random geradorAleatorio = new Random();
+            int numeroMagico = geradorAleatorio.Next(1, 101);
 
-            if (palpite > numeroMagico)
+            int palpite = -1;
+            int tentativas = 0;
+
+            while (palpite != numeroMagico)
             {
-                Console.WriteLine("Mais baixo");
+                Console.Write("Qual é o seu palpite? ");
+                palpite = int.Parse(Console.ReadLine());
+                tentativas++;
+
+                if (palpite < numeroMagico)
+                {
+                    Console.WriteLine("Mais alto");
+                }
+                else if (palpite > numeroMagico)
+                {
+                    Console.WriteLine("Mais baixo");
+                }
+                else
+                {
+                    Console.WriteLine("Você adivinhou!");
+                    Console.WriteLine($"Você precisou de {tentativas} tentativas.");
+                }
             }
-            else if (palpite < numeroMagico)
-            {
-                Console.WriteLine("Mais alto");
-            }
-            else
-            {
-                Console.WriteLine("Você adivinhou!");
-            }
+
+            Console.Write("Você deseja jogar novamente (sim/nao)? ");
+            jogarNovamente = Console.ReadLine();
         }
     }
 }

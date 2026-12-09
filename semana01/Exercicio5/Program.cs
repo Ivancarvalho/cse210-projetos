@@ -5,10 +5,13 @@ class Program
     static void Main(string[] args)
     {
         ExibirBoasVindas();
-        string nome = PerguntarNomeUsuario();
+
+        string nomeUsuario = PerguntarNomeUsuario();
         int numeroFavorito = PerguntarNumeroFavorito();
-        int quadrado = ElevarAoQuadrado(numeroFavorito);
-        ExibirResultado(nome, quadrado);
+
+        int numeroAoQuadrado = ElevarAoQuadrado(numeroFavorito);
+
+        ExibirResultado(nomeUsuario, numeroAoQuadrado);
     }
 
     static void ExibirBoasVindas()
@@ -19,23 +22,25 @@ class Program
     static string PerguntarNomeUsuario()
     {
         Console.Write("Por favor, insira seu nome: ");
-        return Console.ReadLine();
+        string nome = Console.ReadLine();
+        return nome;
     }
 
     static int PerguntarNumeroFavorito()
     {
         Console.Write("Por favor, insira seu número favorito: ");
-        string entrada = Console.ReadLine();
-        return int.Parse(entrada);
+        int numero = int.Parse(Console.ReadLine());
+        return numero;
     }
 
     static int ElevarAoQuadrado(int numero)
     {
-        return numero * numero;
+        int quadrado = numero * numero;
+        return quadrado;
     }
 
-    static void ExibirResultado(string nome, int resultadoQuadrado)
+    static void ExibirResultado(string nome, int quadrado)
     {
-        Console.WriteLine($"{nome}, o quadrado do seu número é {resultadoQuadrado}");
+        Console.WriteLine($"{nome}, o quadrado do seu número é {quadrado}");
     }
 }

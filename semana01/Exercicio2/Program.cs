@@ -4,9 +4,9 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.Write("Digite a sua nota numérica: ");
-        string input = Console.ReadLine();
-        int nota = int.Parse(input);
+        Console.Write("Qual é a sua nota percentual? ");
+        string entrada = Console.ReadLine();
+        int nota = int.Parse(entrada);
 
         string letra = "";
 
@@ -31,15 +31,37 @@ class Program
             letra = "F";
         }
 
-        Console.WriteLine($"Sua nota conceitual é: {letra}");
+        string sinal = "";
+        int ultimoDigito = nota % 10;
+
+        if (ultimoDigito >= 7)
+        {
+            sinal = "+";
+        }
+        else if (ultimoDigito < 3)
+        {
+            sinal = "-";
+        }
+
+        if (letra == "A" && (sinal == "+" || nota == 100))
+        {
+            sinal = "";
+        }
+
+        if (letra == "F")
+        {
+            sinal = "";
+        }
+
+        Console.WriteLine($"Sua nota é: {letra}{sinal}");
 
         if (nota >= 70)
         {
-            Console.WriteLine("Parabéns, você foi aprovado no curso!");
+            Console.WriteLine("Parabéns! Você foi aprovado no curso!");
         }
         else
         {
-            Console.WriteLine("Continue se esforçando, boa sorte na próxima vez!");
+            Console.WriteLine("Continue se esforçando! Você vai conseguir na próxima vez.");
         }
     }
 }

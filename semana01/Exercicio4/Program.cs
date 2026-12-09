@@ -6,37 +6,59 @@ class Program
     static void Main(string[] args)
     {
         List<int> numeros = new List<int>();
-        int usuarioNumero = -1;
+        int numeroDigitado = -1;
 
         Console.WriteLine("Insira uma lista de números e digite 0 quando terminar.");
 
-        while (usuarioNumero != 0)
+        while (numeroDigitado != 0)
         {
             Console.Write("Insira o número: ");
-            usuarioNumero = int.Parse(Console.ReadLine());
+            numeroDigitado = int.Parse(Console.ReadLine());
 
-            if (usuarioNumero != 0)
+            if (numeroDigitado != 0)
             {
-                numeros.Add(usuarioNumero);
+                numeros.Add(numeroDigitado);
             }
         }
 
-        int soma = 0;
-        int maior = numeros[0];
-
-        foreach (int numero in numeros)
+        if (numeros.Count > 0)
         {
-            soma += numero;
-            if (numero > maior)
+            int soma = 0;
+            int maior = numeros[0];
+            int menorPositivo = int.MaxValue;
+
+            foreach (int numero in numeros)
             {
-                maior = numero;
+                soma += numero;
+
+                if (numero > maior)
+                {
+                    maior = numero;
+                }
+
+                if (numero > 0 && numero < menorPositivo)
+                {
+                    menorPositivo = numero;
+                }
+            }
+
+            double media = (double)soma / numeros.Count;
+
+            Console.WriteLine($"A soma é: {soma}");
+            Console.WriteLine($"A média é: {media}");
+            Console.WriteLine($"O maior número é: {maior}");
+
+            if (menorPositivo != int.MaxValue)
+            {
+                Console.WriteLine($"O menor número positivo é: {menorPositivo}");
+            }
+
+            numeros.Sort();
+            Console.WriteLine("A lista reordenada é:");
+            foreach (int numero in numeros)
+            {
+                Console.WriteLine(numero);
             }
         }
-
-        double media = (double)soma / numeros.Count;
-
-        Console.WriteLine($"A soma é: {soma}");
-        Console.WriteLine($"A média é: {media}");
-        Console.WriteLine($"O maior número é: {maior}");
     }
 }
